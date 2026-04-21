@@ -1,0 +1,479 @@
+cytoband	11q13.3	8p11.23	17q12	8q24.21	1p22.3	17q23.1	17p11.2	1q43	17p11.2	20q13.31	1q21.3	12q15	15q26.3	18q11.2	
+q value	6.1238e-28	1.9601e-08	3.1075e-05	0.0027241	0.0038537	0.0037156	0.0048135	0.020998	0.0067502	0.090438	0.067207	0.1497	0.1497	0.23242	
+residual q value	6.1238e-28	1.9601e-08	0.00026612	0.0027241	0.0038537	0.01374	0.06415	0.067207	0.070912	0.090438	0.14369	0.1497	0.1497	0.23242	
+wide peak boundaries	chr11:70075367-70182243	chr8:37255920-37566401	chr17:36929201-38053133	chr8:126804586-134185522	chr1:85979933-86006207	chr17:57049532-59483607	chr17:16555510-17492059	chr1:194423512-249250621	chr17:20608758-21165504	chr20:55972901-57931545	chr1:119942133-158514225	chr12:65161660-80631555	chr15:82313128-102531392	chr18:21702815-25102900	
+genes in wide peak	hsa-mir-548k	ZNF703	CACNB1	hsa-mir-1208	DDAH1	hsa-mir-21	COPS3	hsa-mir-3124	TMEM11	hsa-mir-298	hsa-mir-765	hsa-mir-1252	hsa-mir-1302-10	hsa-mir-320c-2	
+	PPFIA1		ERBB2	hsa-mir-1207		hsa-mir-301a	CCDC144A	hsa-mir-3123	USP22	ATP5E	hsa-mir-9-1	hsa-mir-1279	hsa-mir-1469	AQP4	
+	MIR548K		GRB7	hsa-mir-1205		CA4	PEMT	hsa-mir-1537	DHRS7B	CTSZ	hsa-mir-555	CPM	hsa-mir-3175	SS18	
+			LASP1	hsa-mir-1204		CLTC	MPRIP	hsa-mir-1182	C17orf103	EDN3	hsa-mir-92b	CSRP2	hsa-mir-3174	TAF4B	
+			NEUROD2	ADCY8		TRIM37	TNFRSF13B	hsa-mir-320b-2	CCDC144NL	GNAS	hsa-mir-4258	IFNG	hsa-mir-9-3	ZNF521	
+			PNMT	KCNQ3		RPS6KB1	RASD1	hsa-mir-664		PCK1	hsa-mir-190b	KCNC2	hsa-mir-7-2	CABYR	
+			MED1	MYC		TBX2	MED9	hsa-mir-194-1		STX16	hsa-mir-554	LYZ	hsa-mir-1276	IMPACT	
+			RPL19	POU5F1B		PPM1D	NT5M	hsa-mir-3122		VAPB	hsa-mir-4257	MDM2	ACAN	HRH4	
+			PIP4K2B	PVT1		APPBP2	ZNF624	hsa-mir-4260		SLMO2	hsa-mir-3118-3	PPP1R12A	ALDH1A3	CHST9	
+			TCAP	SLA		PPM1E	SMCR9	hsa-mir-205		TH1L	hsa-mir-3118-2	NAP1L1	ANPEP	OSBPL1A	
+			RPL23	TG		RNFT1	USP32P1	hsa-mir-29b-2		PPP4R1L	hsa-mir-3118-1	CNOT2	BLM	TTC39C	
+			STARD3	HHLA1		TUBD1	FLCN	hsa-mir-135b		RBM38	ADAR	PAWR	BNC1	PSMA8	
+			IKZF3	EFR3A		PTRH2	PLD6	hsa-mir-1231		PMEPA1	ARNT	PTPRB	CHD2	CHST9-AS1	
+			CDK12	LRRC6		BCAS3	KRT16P2	hsa-mir-181a-1		RAB22A	BCL9	PTPRR	FES	KCTD1	
+			CWC25	ASAP1-IT1		SMG8	FAM106CP	ACTA1		NPEPL1	BGLAP	RAP1B	IDH2	LOC728606	
+			PLXDC1	ASAP1		PRR11		ACTN2		TUBB1	CD1A	SYT1	IGF1R	LOC729950	
+			PPP1R1B	PHF20L1		HEATR6		ADORA1		ZBP1	CD1B	TSPAN8	ISG20	MIR320C2	
+			MIEN1	FAM49B		DHX40		PARP1		C20orf85	CD1C	YEATS4	MAN2A2		
+			FBXL20	GSDMC		VMP1		ADSS		ZNF831	CD1D	HMGA2	MEF2A		
+			PGAP3	HPYR1		USP32		AGT		CTCFL	CD1E	DYRK2	MFGE8		
+			ZPBP2	TMEM71		C17orf64		ARF1		LOC149773	CD5L	LGR5	NMB		
+			FLJ43826	FAM84B		GDPD1		ATF3		GNAS-AS1	CHRNB2	CCT2	NTRK3		
+			STAC2	LOC727677		SKA2		ATP2B4		APCDD1L	CKS1B	FRS2	FURIN		
+			C17orf98	LOC728724		YPEL2		AVPR1B		MIR296	CLK2	GLIPR1	PCSK6		
+			ARL5C	OC90		MIR21		C4BPA		MIR298	CRABP2	CPSF6	PDE8A		
+			FBXO47	LOC100130231		MIR301A		C4BPB		SLMO2-ATP5E	CTSK	KRR1	PLIN1		
+			SNORA21	MIR1205		LOC645638		CACNA1S		STX16-NPEPL1	CTSS	WIF1	POLG		
+			LOC100131347	MIR1206		TBC1D3P1-DHX40P1		CAPN2		MIR4532	ECM1	IRAK3	RLBP1		
+			LOC100505576	MIR1207		LOC653653		CD34		MIR5095	EFNA1	PHLDA1	RPS17		
+			MIR4728	MIR1204		SCARNA20		CENPF			EFNA3	RAB21	SH3GL3		
+			MIR4727	MIR1208		MIR454		CHI3L1			EFNA4	TBC1D30	SNRPA1		
+				LOC100507117		MIR4729		CHIT1			ENSA	ZDHHC17	NR2F2		
+				PCAT1		MIR4737		CHML			ETV3	GRIP1	AP3B2		
+								LYST			FCGR1A	LEMD3	ST8SIA2		
+								CHRM3			FCGR1B	KCNMB4	PEX11A		
+								CR1			FDPS	TRHDE	IQGAP1		
+								CR1L			FLG	IL22	PRC1		
+								CR2			FMO5	TMBIM4	SLC28A1		
+								CSRP1			GBA	TMEM19	HOMER2		
+								CTSE			GBAP1	SLC35E3	ZNF592		
+								CD55			GJA5	IL26	SV2B		
+								EIF2D			GJA8	CAND1	AP3S2		
+								ELF3			HDGF	MDM1	SEMA4B		
+								ELK4			HMGCS2	NUP107	CIB1		
+								EPHX1			HSD3B1	TBC1D15	ABHD2		
+								EPRS			HSD3B2	BBS10	AKAP13		
+								ESRRG			IL6R	THAP2	CHSY1		
+								F13B			ILF2	LLPH	SYNM		
+								FH			INSRR	CAPS2	SEC11A		
+								FMOD			IVL	NAV3	GABARAPL3		
+								NR5A2			KCNN3	HELB	VPS33B		
+								GALNT2			LMNA	OSBPL8	MRPL46		
+								GNG4			LOR	RAB3IP	OR4F4		
+								GPR25			MCL1	TPH2	SLCO3A1		
+								GUK1			SMCP	GLIPR1L2	HDGFRP3		
+								H3F3A			MEF2D	BEST3	NGRN		
+								CFH			MTX1	E2F7	RHCG		
+								CFHR1			MUC1	ZFC3H1	BTBD1		
+								CFHR2			NOTCH2	RPSAP52	TM6SF1		
+								HLX			NPR1	MSRB3	SCAND2		
+								HNRNPU			NTRK1	GLIPR1L1	ZSCAN2		
+								HSD11B1			PDZK1	OTOGL	DET1		
+								IL10			PI4KB	LOC283392	LINS		
+								IRF6			PKLR	LRRC10	FANCI		
+								ITPKB			PRCC	FLJ41278	MCTP2		
+								KCNH1			PRKAB2	ATXN7L3B	SELS		
+								KCNK1			PSMB4	MRS2P2	MESP1		
+								KCNK2			PSMD4	MIR1252	UNC45A		
+								KISS1			RAB13	MIR1279	RGMA		
+								LAD1			RFX5	SNORA70G	WDR93		
+								LAMB3			RIT1	MIR3913-2	ADAMTSL3		
+								LBR			RORC	MIR3913-1	ALPK3		
+								LGALS8			RPS27	LOC100507250	KLHL25		
+								MARK1			S100A1	LOC100507377	CPEB1		
+								CD46			S100A2		AEN		
+								MDM4			S100A3		CRTC3		
+								MTR			S100A4		TTC23		
+								MYBPH			S100A5		MRPS11		
+								MYOG			S100A6		EFTUD1		
+								PPP1R12B			S100A7		LRRK1		
+								NEK2			S100A8		AGSK1		
+								NID1			S100A9		TM2D3		
+								NVL			S100A10		FAM103A1		
+								CDK18			S100A11		MEX3B		
+								PFKFB2			S100A12		WDR73		
+								PIGR			S100A13		C15orf42		
+								PIK3C2B			SHC1		RCCD1		
+								PKP1			SPRR1A		ARRDC4		
+								PLXNA2			SPRR1B		LOC91948		
+								PPP2R5A			SPRR2A		C15orf40		
+								PRELP			SPRR2B		TARSL2		
+								PROX1			SPRR2C		LRRC28		
+								PSEN2			SPRR2D		AGBL1		
+								PTPN7			SPRR2E		WHAMM		
+								PTPN14			SPRR2F		FSD2		
+								PTPRC			SPRR2G		ASB7		
+								RAB4A			SPRR3		LYSMD4		
+								RABIF			SSR2		PGPEP1L		
+								RBBP5			VPS72		LOC145820		
+								REN			THBS3		C15orf32		
+								RGS7			TCHH		HAPLN3		
+								RNPEP			TPM3		MESP2		
+								RYR2			CCT3		SPATA8		
+								SNRPE			TUFT1		LINC00052		
+								SRP9			DAP3		ADAMTS17		
+								AURKAPS1			HIST2H2AA3		DNM1P46		
+								TARBP1			HIST2H2AC		CERS3		
+								CNTN2			HIST2H2BE		LOC254559		
+								TBCE			HIST2H4A		LOC283692		
+								TGFB2			PIP5K1A		LOC283693		
+								LEFTY2			ANXA9		FAM154B		
+								TLR5			ITGA10		LOC283738		
+								GPR137B			ADAM15		LOC283761		
+								TNNI1			PEX11B		FAM169B		
+								TNNT2			SELENBP1		LOC338963		
+								TP53BP2			SH2D2A		ZNF774		
+								TRAF5			PRPF3		C15orf38		
+								TSNAX			ARHGEF2		GOLGA6L5		
+								USH2A			SEC22B		KIF7		
+								WNT9A			CHD1L		ZNF710		
+								ZNF124			PDE4DIP		HDDC3		
+								SLC30A1			SLC25A44		WASH3P		
+								BTG2			ARHGEF11		LOC388152		
+								HIST3H3			SETDB1		UBE2Q2P1		
+								GNPAT			UBAP2L		FLJ42289		
+								DYRK3			SV2A		C15orf58		
+								CDC42BPA			DENND4B		OR4F6		
+								PPFIA4			RBM8A		OR4F15		
+								DEGS1			SCAMP3		LOC390660		
+								KMO			SF3B4		FAM174B		
+								RAB7L1			PIAS3		LOC400456		
+								TAF1A			HAX1		MIR7-2		
+								EXO1			C1orf61		MIR9-3		
+								FAIM3			SEMA6C		GOLGA6L9		
+								MAPKAPK2			POLR3C		LOC440297		
+								GPR37L1			TXNIP		DNM1P41		
+								GGPS1			PMVK		LOC440300		
+								SOX13			FAM189B		TTLL13		
+								IKBKE			NES		GOLGA6L10		
+								TMEM63A			JTB		LOC648809		
+								TOMM20			MTMR11		SCARNA15		
+								URB2			MLLT11		LOC727849		
+								CEP170			SLC27A3		LOC727915		
+								ZC3H11A			TDRKH		ASB9P1		
+								TMCC2			ADAM30		FAM138E		
+								LPGAT1			CD160		UBE2Q2P3		
+								KIF14			CELF3		UBE2Q2P2		
+								AKT3			PMF1		LOC100144604		
+								BPNT1			VPS45		GPCRLTM7		
+								TIMM17A			KIAA0907		DDX11L1		
+								LRRN2			POGZ		DDX11L9		
+								ZNF238			SYT11		MIR1276		
+								LEFTY1			RPRD2		MIR1179		
+								SPHAR			SMG5		MIR1469		
+								CAPN9			SNAPIN		MIR3175		
+								KDM5B			RUSC1		RPS17L		
+								SDCCAG8			CA14		LOC100505679		
+								CFHR4			NBPF14		LOC100506874		
+								CFHR3			C1orf43		LOC100507217		
+								IL24			CHTOP		LOC100507472		
+								DUSP10			PHGDH		C15orf38-AP3S2		
+								COG2			LCE2B		MIR3529		
+								PLEKHA6			SLC39A1		MIR4515		
+								RBM34			RNF115		MIR4714		
+								KIF21B			LAMTOR2				
+								NFASC			TMOD4				
+								FBXO28			CERS2				
+								CAMSAP2			CRNN				
+								SRGAP2			BOLA1				
+								CRB1			ZBTB7B				
+								ABCB10			RRNAD1				
+								ZNF281			APH1A				
+								OPN3			PLEKHO1				
+								PHLDA3			ACP6				
+								DSTYK			GPR89B				
+								RAB3GAP2			OAZ3				
+								LMOD1			DPM3				
+								TRIM58			MRPS21				
+								INTS7			ADAMTSL4				
+								AHCTF1			CRCT1				
+								NSL1			GON4L				
+								OR1C1			GPATCH4				
+								OR2M4			C1orf56				
+								OR2L2			MSTO1				
+								OR2L1P			GOLPH3L				
+								OPTC			KIRREL				
+								OR2T1			YY1AP1				
+								RPS6KC1			UBE2Q1				
+								RNU5F-1			FAM63A				
+								DIEXF			ASH1L				
+								TAF5L			LENEP				
+								DISC2			SLC50A1				
+								DISC1			CDC42SE1				
+								FLVCR1			UBQLN4				
+								UBE2T			OTUD7B				
+								CNIH4			RAB25				
+								PYCR2			PGLYRP4				
+								NENF			RHBG				
+								IL19			ATP8B2				
+								G0S2			FAM91A2				
+								IL20			PBXIP1				
+								RRP15			S100A14				
+								PPPDE1			GATAD2B				
+								ADIPOR1			CGN				
+								SCCPDH			ZNF687				
+								TRIM17			HCN3				
+								KCTD3			PRUNE				
+								DTL			HAPLN2				
+								CYB5R1			BCAN				
+								ARID4B			SEMA4A				
+								EGLN1			MRPL9				
+								KIAA1383			INTS3				
+								LAX1			SCNM1				
+								MARC2			FCRL2				
+								SUSD4			MRPL24				
+								KIF26B			TNFAIP8L2				
+								GPATCH2			C1orf54				
+								HEATR1			PAQR6				
+								KLHDC8A			TRIM46				
+								ETNK2			TARS2				
+								TMEM206			FLAD1				
+								YOD1			SNX27				
+								BATF3			ANP32E				
+								SLC30A10			ISG20L2				
+								ZNF692			FCRL5				
+								IARS2			FCRL4				
+								IPO9			REG4				
+								HHAT			HORMAD1				
+								ENAH			POLR3GL				
+								NUP133			TMEM79				
+								RCOR3			LCE3D				
+								C1orf106			AQP10				
+								SERTAD4			PYGO2				
+								ERO1LB			ZNF697				
+								FMN2			NUP210L				
+								SMYD2			MEX3A				
+								LHX9			C1orf85				
+								ADCK3			PGLYRP3				
+								ZNF695			GNRHR2				
+								GJC2			FCRL1				
+								CAMK1G			FCRL3				
+								SIPA1L2			THEM4				
+								ZP4			GABPB2				
+								RHOU			TCHHL1				
+								KLHL12			RPTN				
+								LGR6			TDRD10				
+								TFB2M			SHE				
+								GREM2			HIST2H3C				
+								NUCKS1			DCST2				
+								ACBD3			LIX1L				
+								SMYD3			HSD3BP4				
+								MARC1			C1orf182				
+								ARV1			IQGAP3				
+								AIDA			APOA1BP				
+								JMJD4			OR10T2				
+								C1orf116			S100A16				
+								C1orf35			CREB3L4				
+								TTC13			C1orf51				
+								PGBD5			HFE2				
+								C1orf115			ANKRD35				
+								HHIPL2			LELP1				
+								VASH2			DCST1				
+								ZNF669			BNIPL				
+								ZNF672			LRRC71				
+								PCNXL2			SPRR4				
+								WDR26			PPIAL4A				
+								TRAF3IP3			TTC24				
+								SH3BP5L			PDIA3P				
+								OR2G3			LCE4A				
+								OR2G2			NBPF11				
+								OR2C3			NUDT17				
+								CFHR5			KRTCAP2				
+								TRIM11			CRTC2				
+								NUAK2			LCE5A				
+								DDX59			RIIAD1				
+								RASSF5			THEM5				
+								MIXL1			NBPF15				
+								C1orf124			ANKRD34A				
+								FCAMR			RUSC1-AS1				
+								OBSCN			HIST2H2AB				
+								NTPCR			HIST2H3A				
+								EFCAB2			HIST2H2BC				
+								KIAA1804			HIST2H2BA				
+								LINC00260			S100A7A				
+								LINC00467			LINGO4				
+								ZNF496			RXFP4				
+								C1orf198			OR10R2				
+								PPP1R15B			NBPF7				
+								DISP1			LCE1A				
+								SLC45A3			LCE1B				
+								WNT3A			LCE1C				
+								NAV1			LCE1D				
+								ANGEL2			LCE1E				
+								IGFN1			LCE1F				
+								TMEM183A			LCE2A				
+								HIST3H2A			LCE2C				
+								LEMD1			LCE2D				
+								ZNF670			LCE3A				
+								NLRP3			LCE3B				
+								SLC26A9			LCE3C				
+								FAM36A			LCE3E				
+								SNAP47			CYCSP52				
+								C1orf96			LOC375010				
+								LYPLAL1			PEAR1				
+								OR2M5			NOTCH2NL				
+								OR2M3			FLJ39739				
+								OR2T12			LOC388692				
+								OR14C36			LYSMD1				
+								OR2T34			HRNR				
+								OR2T10			FLG2				
+								OR2T4			C1orf189				
+								OR2T11			VHLL				
+								ATP6V1G3			OR10K2				
+								DNAH14			OR10K1				
+								OR2B11			NBPF9				
+								ARL8A			MIR9-1				
+								SYT2			HIST2H2BF				
+								LOC127841			ETV3L				
+								GOLT1A			KPRP				
+								WDR64			LCE6A				
+								C1orf131			HIST2H4B				
+								SPATA17			PRR9				
+								EDARADD			LOC644242				
+								MRPL55			PPIAL4G				
+								HIST3H2BB			PPIAL4D				
+								TATDN3			LOC645166				
+								NEK7			LOC645676				
+								C1orf74			POU5F1P4				
+								BROX			S100A7L2				
+								SLC35F3			LOC646268				
+								LOC148696			EMBP1				
+								LOC148709			SRGAP2P2				
+								PTPRVP			PPIAL4B				
+								B3GALNT2			LOC653513				
+								MFSD4			GPR89A				
+								PM20D1			PPIAL4C				
+								C1orf150			HIST2H3D				
+								LOC148824			FAM72B				
+								CNIH3			SCARNA4				
+								LOC149134			SNORA42				
+								SHISA4			MIR554				
+								EXOC8			MIR555				
+								RNF187			MIR92B				
+								C1orf227			HIST2H2AA4				
+								FAM71A			FAM72D				
+								DENND1B			LOC728855				
+								C1orf55			LOC728875				
+								CNST			NBPF24				
+								C1orf65			GPR89C				
+								PLD5			NBPF16				
+								C1orf100			PDZK1P1				
+								IBA57			PPIAL4F				
+								TMEM9			LOC728989				
+								SLC41A1			PPIAL4E				
+								OR2T6			PFN1P2				
+								LOC255654			MIR765				
+								SYT14			MIR190B				
+								C1orf101			C1orf68				
+								ASPM			MSTO2P				
+								PGBD2			LOC100130000				
+								OR2L13			LOC100132111				
+								OR14A16			NBPF10				
+								LINC00303			FCGR1C				
+								LOC284576			C2CD4D				
+								LOC284578			LOC100286793				
+								LOC284581			LOC100289211				
+								HNRNPU-AS1			MIR4257				
+								LIN9			MIR4258				
+								VN1R5			LOC100505666				
+								ZNF678			PMF1-BGLAP				
+								PRSS38			TNFAIP8L2-SCNM1				
+								FAM58BP							
+								LOC339529							
+								LOC339535							
+								RD3							
+								OR6F1							
+								OR2W3							
+								OR2T8							
+								OR2T3							
+								KCNT2							
+								OR2T29							
+								IRF2BP2							
+								ZBTB41							
+								MIA3							
+								C1orf95							
+								FAM89A							
+								RPS10P7							
+								C1orf53							
+								TMEM81							
+								CAPN8							
+								C1orf31							
+								C1orf229							
+								OR2M1P							
+								OR11L1							
+								OR2L8							
+								OR2AK2							
+								OR2L3							
+								OR2M2							
+								OR2T33							
+								OR2M7							
+								OR2G6							
+								C1orf140							
+								FAM177B							
+								LOC401980							
+								ZNF847P							
+								OR2T2							
+								OR2T5							
+								OR14I1							
+								OR2T27							
+								OR2T35							
+								MIR181B1							
+								MIR194-1							
+								MIR205							
+								MIR181A1							
+								MIR215							
+								MIR29B2							
+								MIR29C							
+								C1orf186							
+								TRIM67							
+								MAP1LC3C							
+								H3F3AP4							
+								OR2W5							
+								OR13G1							
+								MIR135B							
+								C1orf98							
+								DUSP5P							
+								C1orf133							
+								LOC641515							
+								MIR205HG							
+								FLVCR1-AS1							
+								LOC643723							
+								SNRPD2P2							
+								RPS7P5							
+								LOC646627							
+								TMEM183B							
+								SNORA14B							
+								SNORA36B							
+								SNORA77							
+								SNORA16B							
+								LOC728463							
+								FAM72A							
+								LOC730227							
+								LOC731275							
+								LOC100130093							
+								LOC100130331							
+								LOC100131234							
+								LOC100287814							
+								LGALS8-AS1							
+								MIR1182							
+								MIR1537							
+								MIR1231							
+								MIR664							
+								LINC00184							
+								TSNAX-DISC1							
+								MIR320B2							
+								ZBED6							
+								MIR3123							
+								MIR3124							
+								MIR4260							
+								MIR3122							
+								MIR3620							
+								MIR3916							
+								PROX1-AS1							
+								KDM5B-AS1							
+								LOC100506795							
+								LOC100506810							
+								ZNF670-ZNF695							
+								MIR4753							
+								MIR4666A							
+								MIR4677							
+								MIR4735							
+								MIR4671							
+								MIR4427							
+								MIR4742							
+								LINC00538							

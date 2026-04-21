@@ -1,0 +1,22 @@
+ID	Site	Site_simple	Tissue	Months after initial diagosis	Order	ER	New_name
+6	Stomach/Fundus 	Stomach	Metastasis	-9.1	7	+	Stomach Metastasis
+9	Falciform ligament (omentum-peritoneum)	Peri	Metastasis	-7.1	8	+	Peritoneum Metastasis 1
+8	Peritoneal fluid	Peri	Fluid	-7.1	13	+	Peritoneal Fluid
+10	Peritoneum	Peri	Metastasis	-2.3	9	+	Peritoneum Metastasis 2
+25 1A	Rt Breast Biopsy	Breast	R Breast	-1.3	1	+	R Breast Biopsy
+25 2A	Lt Breast Biopsy 1	Breast	L Breast	-1.3	3	+	L Breast Biopsy 1
+26	Lt Breast Biopsy 2	Breast	L Breast	8.2	4	-	L Breast Biopsy 2
+27	Lt Axilla LN	LN	Metastasis	9.5	10	+	L Axilla LN Metastasis
+28 5E	Rt breast Masectomy	Breast	R Breast	9.8	2	+	R Breast Masectomy
+28 1P	Lt breast Masectomy 1	Breast	L Breast	9.8	5	+	L Breast Masectomy 1
+28 1E	Lt breast Masectomy 2	Breast	L Breast	9.8	6	-	L Breast Masectomy 2
+Cell Line DMEM	cell line from left plueral fluid 1	PF	Cell line	16.3	16	-	WCRC25 DMEM
+Cell Line CM	cell line from left plueral fluid 1	PF	Cell line	16.3	16	-	WCRC25 CM
+30	Unkown pleural fluid	PF	Fluid	17.4	14	-	UN Pleural Fluid
+34 1A	Skin of Left superior chest	Skin	Metastasis	24.1	11	-	Chest Skin Metastasis 1
+34 2A	Skin of Left inferior chest	Skin	Metastasis	24.1	12	-	Chest Skin Metastasis 2
+Draw 1	blood 1	Blood	Blood	25.8	17	NA	CF_DNA_1
+Draw 2	blood 2	Blood	Blood	27.2	18	NA	CF_DNA_2
+Draw 3	blood 3	Blood	Blood	27.7	19	NA	CF_DNA_3
+Draw 4	blood 4	Blood	Blood	29.8	20	NA	CF_DNA_4
+36	Lt pleural fluid 2	PF	Fluid	30.2	15	-	L Pleural Fluid

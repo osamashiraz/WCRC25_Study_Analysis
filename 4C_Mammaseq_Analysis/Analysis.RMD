@@ -1,0 +1,548 @@
+---
+title: "WCRC25-MammaSeq"
+author: "Osama Shiraz Shah"
+date: "3/7/2022"
+output: html_document
+editor_options: 
+  chunk_output_type: console
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = F)
+```
+
+# LOAD LIBRARIES
+```{r}
+`%notin%`=Negate(`%in%`)
+
+library(magrittr)
+library(ggplot2)
+library(cowplot)
+library(dplyr)
+library(EnvStats)
+library(ggpubr)
+library(gridExtra)
+library(ggthemes)
+library(reshape2)
+```
+
+# LOAD DATA
+```{r}
+### Anot
+WCRC_annot = read.delim("../../clinical_data.tsv")
+rownames(WCRC_annot) = WCRC_annot$ID
+dim(WCRC_annot)
+
+
+### RNAseq
+load("~/OneDrive - University of Pittsburgh/Osama Shiraz/02_Datasets/Internal/Cell Lines/WCRC25_cellline_emily/RawData/wcrc25.log2TPM.Rda")
+dim(wcrc.log2tpm)
+wcrc.log2tpm[1:5,]
+
+
+### Variants
+load("../output/Cravat/CravatOut.w.AF.STB.rda")
+
+## correct the name of Q727* to Q706* (reference genome error?)
+Mamma[Mamma$`Protein sequence change` %in% "Q727*", "Protein sequence change"] = "Q706*"
+```
+
+
+# PON generation
+```{r}
+# Rekha gDNA
+buffy_rekha_ref=readxl::read_xls("~/OneDrive - University of Pittsburgh/Osama Shiraz/02_Datasets/Internal/MammaSeq/Cohorts/Rekha_gDNA_buffycoat/buffy_coat_gDNA_VCFs_merged_Cravat_annotation.xls")
+buffy_rekha_ref=as.data.frame(buffy_rekha_ref)
+buffy_rekha_ref$alteration=paste0(buffy_rekha_ref$`HUGO symbol`, ".", buffy_rekha_ref$`Protein sequence change`)
+
+normal_IDS=grep(x=unique(Mamma$`Sample ID`), pattern = "L$|ON5", value = T)
+buffy_normal_ref=subset(Mamma, `Sample ID` %in% c(normal_IDS)) # excluding "buffy_DNA" - seems contaminated (has CDH1 Q706* not possible?)
+buffy_normal_ref$alteration=paste0(buffy_normal_ref$`HUGO symbol`, ".",buffy_normal_ref$`Protein sequence change`)
+
+
+grep(x= buffy_rekha_ref$alteration, pattern = "CDH1", value = T)
+grep(x= buffy_normal_ref$alteration, pattern = "CDH1", value = T)
+
+exclude_variants=intersect(buffy_normal_ref$alteration, buffy_rekha_ref$alteration)
+grep(x= exclude_variants, pattern = "CDH1", value = T)
+grep(x= exclude_variants, pattern = "ESR1", value = T)
+
+table(subset(buffy_rekha_ref, alteration %in% exclude_variants)$`Sequence ontology`)
+table(subset(buffy_normal_ref, alteration %in% exclude_variants)$`Sequence ontology`)
+
+
+library(eulerr)
+plot(euler(list(`buff1`= unique(buffy_normal_ref$alteration), `buff2`=  unique(buffy_rekha_ref$alteration)), shape = "ellipse"), 
+     quantities = list(type = c("percent", "counts")))#, legend = list(side = "right"))
+```
+
+# remove other samples
+```{r}
+Mamma = subset(Mamma, `Sample ID` %notin% c("ON5","0038-50L","0039-50L","buffy DNA","0040-50L","0037-50L","buffy_DNA", "wcrc_cell_line_CM_p20"))
+
+# Rename
+IDS = unique(Mamma$`Sample ID`)
+IDS = gsub(x=IDS, pattern = "_", replacement = " ")
+IDS = gsub(x=IDS, pattern = "cfDNA", replacement = "")
+IDS = gsub(x=IDS, pattern = ".Draw", replacement = "Draw ")
+IDS = gsub(x=IDS, pattern = "wcrc cell line", replacement = "Cell Line")
+IDS = gsub(x=IDS, pattern = " p20", replacement = "")
+IDS = trimws(IDS)
+
+WCRC_annot$ID = trimws(WCRC_annot$ID)
+rownames(WCRC_annot) = WCRC_annot$ID
+
+intersect(WCRC_annot$ID, IDS)
+setdiff(WCRC_annot$ID, IDS)
+setdiff(IDS, WCRC_annot$ID)
+
+names(IDS) = unique(Mamma$`Sample ID`)
+#IDS = as.data.frame(IDS)
+#IDS$new_name = WCRC_annot[IDS$IDS, "New_name"]
+
+#Mamma$`Sample ID Old` = IDS[Mamma$`Sample ID`] %>% as.character()
+Mamma$`Sample ID` = IDS[Mamma$`Sample ID`] %>% as.character()
+```
+
+# KINSHIP ANALYSIS (EXCLUDED)
+```{r}
+# # Proportion of shared variants
+# Mamma$feature = paste0(Mamma$`HUGO symbol`,"-", Mamma$`Protein sequence change`, "-", Mamma$`Sequence ontology`)
+# Mamma$feature = paste0(Mamma$`HUGO symbol`,"-", Mamma$`Sequence ontology`)
+# 
+# MUT = Mamma[, c("Sample ID", "feature", "Sequence ontology")]
+# table(MUT$`Sample ID`)
+# MUT = subset(MUT, `Sample ID` %notin% c("Draw 1", "Draw 2", "Draw 3", "Draw 4"))
+# MS = as.numeric(gsub("MS|CS|FI|ID|SS|SG|FD|II|SY","1", MUT$`Sequence ontology`))
+# MS[is.na(MS)]=0
+# MUT$`Sequence ontology` = MS
+# MUT$feature <- factor(MUT$feature)
+# 
+# MUT = dcast(MUT, feature~`Sample ID`, value.var = "Sequence ontology",fun.aggregate = sum)
+# rownames(MUT)=MUT[,1]
+# MUT = MUT[,-1]
+# MUT = as.matrix(MUT)
+# head(MUT)
+```
+
+
+```{r}
+# library(ComplexHeatmap)
+# 
+# jaccard_similarity=matrix(nrow = ncol(MUT), ncol = ncol(MUT), data = NA)
+# rownames(jaccard_similarity)=colnames(MUT)
+# colnames(jaccard_similarity)=colnames(MUT)
+# 
+# for (i in colnames(MUT)) {
+#   for (j in colnames(MUT)) {
+#     jaccard_similarity[i,j] = sum(MUT[,i] == MUT[,j])/nrow(MUT)
+#   }
+# }
+# 
+# colnames(jaccard_similarity)
+# 
+# HTannot = HeatmapAnnotation(Site = WCRC_annot[colnames(jaccard_similarity), "Site_simple"],
+#                             Side = WCRC_annot[colnames(jaccard_similarity), "site_side"],
+#                             ER = WCRC_annot[colnames(jaccard_similarity), "ER"],
+#                             na_col = "white",
+#                            col =  list(Site = c("Breast"="blue","LN"="yellow","Peri"="green", "PF" = "red",
+#                                                  "Skin" ="#dd6bad", "Stomach"="#47750b", "Blood"="#ec9e0c"),
+#                                         ER = c("+"="#f0f069","-"="#494937"),
+#                                         Side = c("LT"="#79bfdb","RT"="#8aec63")))
+# 
+# set.seed(123); Heatmap(as.matrix(jaccard_similarity), col = viridis::magma((100)),
+#                        top_annotation = HTannot, name = "Similarity", column_labels = WCRC_annot[colnames(jaccard_similarity), "New_name"],
+#                        clustering_method_columns = "ward.D", clustering_method_rows = "ward.D", column_dend_height = unit(2,'cm'),
+#                        show_row_dend = F)
+# 
+# jcSim_ht=Heatmap(jaccard_similarity, col = viridis::magma((100)), name = "Jaccard\nSimilarity")
+# draw(jcSim_ht, merge=T)
+
+```
+
+
+
+# Variant Filtering
+```{r}
+Mamma_sub=Mamma
+
+#table(Mamma$`Sequence ontology`)
+#subset(Mamma, `HUGO symbol` %in% "CDH1" & `Sequence ontology` %notin% "SY")
+subset(Mamma, `Protein sequence change` %in% "Q706*")$`Sample ID`
+subset(Mamma, `Protein sequence change` %in% "R99C")$`Sample ID`
+
+
+unique(Mamma$`Sample ID`)
+table((Mamma$`Sample ID`))
+  
+dim(Mamma_sub)
+
+# FILTER 0: REMOVE VARIANTS IN BUFFY CONTROLS
+Mamma_sub$alteration=paste0(Mamma_sub$`HUGO symbol`,".",Mamma_sub$`Protein sequence change`)
+subset(Mamma_sub, alteration %notin% exclude_variants) %>% dim()
+
+Mamma_sub=subset(Mamma_sub, alteration %notin% exclude_variants)
+
+dim(Mamma_sub)
+
+
+# FILTER 1: REMOVE GENOMIC VARIANTS THAT ARE PRESENT IN 30% OR MORE SAMPLES (LIKELY TO BE SEQUENCING ARTIFACTS OR COMMON VARIATIONS)
+plot(density(sort(table(Mamma_sub$Position))))
+mamma.filter.1= Mamma_sub# Mamma_sub[Mamma_sub$Position %in% names(which(table(Mamma_sub$Position) < length(unique(Mamma_sub$`Sample ID`))*20/100)),]
+dim(mamma.filter.1)
+
+# FILTER 2: REMOVE ALL SYNONYMOUS VARIANTS (SY)
+mamma.filter.2=mamma.filter.1[-grep('SY',mamma.filter.1$`Sequence ontology`),]
+dim(mamma.filter.2)
+
+unique(mamma.filter.2$`Sample ID`)
+sort(table(mamma.filter.2$`Sample ID`))
+
+
+plot(density(mamma.filter.2$STB))
+ub=mean(mamma.filter.2$STB)+sd((mamma.filter.2$STB))
+lb=mean(mamma.filter.2$STB)-sd((mamma.filter.2$STB))
+
+# FILTER 3: REMOVE LOW CONFIDENCE VARIANTS (SELECT FOR VARIANTS WITH STRAND BIAS BETWEEN 0.5 and 0.6)
+lb = summary(mamma.filter.2$STB)[2]; ub = summary(mamma.filter.2$STB)[5] # STB FORMULA: READS IN FORWARD STRAND / (READS IN FORWARD STRAND + READS IN REVERSE STRAND), 0.6 >= x >= 0.5 
+                                                                         # MEANS WE DISREGARD REGIONS WHERE REVERSE STRAND READS ARE HIGHER THAN FORWARD 
+                                                                         # BUT WE INCLUDE VARIANTS IF THE FOWARD STRAND READS ARE LITTLE BITT MORE THAN REVERSE ONES, REASONING
+#mamma.filter.3=mamma.filter.2[mamma.filter.2$STB >= 0.4 & mamma.filter.2$STB <= 0.6, ]
+
+
+mamma.filter.3 = mamma.filter.2 # skip STB filtering
+
+dim(mamma.filter.3)
+unique(mamma.filter.3$`Sample ID`)
+sort(table(mamma.filter.3$`Sample ID`))
+
+
+
+# FILTER 4: REMOVE VARIANTS ANNOTATED IN GNOMAD AND 1000GENOME WITH AF >= 1%
+mamma.filter.3$`gnomAD AF Total`=as.numeric(mamma.filter.3$`gnomAD AF Total`); 
+mamma.filter.3$`1000 Genomes AF`=as.numeric(mamma.filter.3$`1000 Genomes AF`)
+mamma.filter.4 = mamma.filter.3[mamma.filter.3$`gnomAD AF Total` < 0.01 | mamma.filter.3$`1000 Genomes AF` < 0.01, ]
+dim(mamma.filter.4)
+
+unique(mamma.filter.4$`Sample ID`)
+sort(table(mamma.filter.4$`Sample ID`))
+
+# FILTER 5: REMOVE VARIANTS WITH AF > 90%, THESE ARE LIKELY GERMLINE
+mamma.filter.4$AF=as.numeric(mamma.filter.4$AF)
+mamma.filter.5=mamma.filter.4#mamma.filter.4[mamma.filter.4$AF > 0.9, ]
+dim(mamma.filter.5)
+
+unique(mamma.filter.5$`Sample ID`)
+
+
+# FILTER 6: READ DEPTH
+mamma.final=subset(mamma.filter.5, `Total reads` > 3) # Sequencing depth filter
+dim(mamma.final)
+
+
+## REMOVE CFDNA
+mamma.final = subset(mamma.final, Sample.ID %notin% c("cfDNA.Draw1", "cfDNA.Draw2", "cfDNA.Draw3", "cfDNA.Draw4"))
+table(mamma.final$Sample.ID)
+
+# writexl::write_xlsx(mamma.final[, -c(1,2,3,4)], 
+#                     path = "../output/Sup Data 1 - Cravat Annotated Mutations.xlsx")
+
+```
+
+
+```{r}
+df = mamma.final[mamma.final$`Protein sequence change` %in% "Q706*",]
+#df = maf.mamma[maf.mamma$Protein_Change %in% "R213Q",]
+
+df$order = WCRC_annot[df$`Sample ID`, ]$Order
+df$Tumor_Sample_Barcode = WCRC_annot[df$`Sample ID`, "New_name"]
+
+ggplot(df, aes(x=reorder(Tumor_Sample_Barcode,order), AF))+geom_point(size=5)+#myTheme+
+       theme(axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1)) + xlab("") + ylab("CDH1 Q706*")
+```
+
+# ONCOPRINT PREP
+## BY GENE
+```{r}
+# MUT=mamma.final[, c("Sample ID", "HUGO symbol", "Sequence ontology")]
+# MUT$`HUGO symbol` <- factor(MUT$`HUGO symbol`)
+# 
+# #table(MUT$`Sequence ontology`)
+# subset(MUT, `Sequence ontology` %in% "CS")
+# 
+# MUT_SS=subset(MUT,`Sequence ontology` %in% "SS")
+# MUT_MS=subset(MUT,`Sequence ontology` %in% "MS")
+# MUT_SG=subset(MUT,`Sequence ontology` %in% "SG")
+# #MUT_CS=subset(MUT,`Sequence ontology` %in% "CS")
+# 
+# MUT_SS$`Sequence ontology`=rep(1,nrow(MUT_SS))
+# MUT_SG$`Sequence ontology`=rep(1,nrow(MUT_SG))
+# MUT_MS$`Sequence ontology`=rep(1,nrow(MUT_MS))
+# #MUT_CS$`Sequence ontology`=rep(1,nrow(MUT_CS))
+# 
+# 
+# MUT_SS=dcast(MUT_SS, `HUGO symbol`~`Sample ID`, value.var = "Sequence ontology",fun.aggregate = sum)
+# MUT_SG=dcast(MUT_SG, `HUGO symbol`~`Sample ID`, value.var = "Sequence ontology",fun.aggregate = sum)
+# MUT_MS=dcast(MUT_MS, `HUGO symbol`~`Sample ID`, value.var = "Sequence ontology",fun.aggregate = sum)
+# #MUT_CS=dcast(MUT_CS, `HUGO symbol`~`Sample ID`, value.var = "Sequence ontology",fun.aggregate = sum)
+```
+
+## BY gene + protein change
+```{r}
+mamma.final$gene_change = paste0(mamma.final$`HUGO symbol`, "_",mamma.final$`Protein sequence change`)
+mamma.final$gene_change = gsub(x=mamma.final$gene_change, pattern = "__", replacement = "_")
+MUT=mamma.final[, c("Sample ID", "gene_change","Sequence ontology")]
+MUT$`gene_change` <- factor(MUT$`gene_change`)
+
+MUT[grep(x=MUT$gene_change, pattern = "ATM"),]
+
+# Synonymous mutation
+# Missense mutation - MS
+# Splice site mutation - SS
+# Stop gain mutation - SG
+# Complex substitution mutation - CS
+
+MUT_SS = subset(MUT,`Sequence ontology` %in% "SS")
+MUT_MS = subset(MUT,`Sequence ontology` %in% "MS")
+MUT_SG = subset(MUT,`Sequence ontology` %in% "SG")
+#MUT_CS = subset(MUT,`Sequence ontology` %in% "CS")
+
+MUT_SS$`Sequence ontology`=rep(1,nrow(MUT_SS))
+MUT_SG$`Sequence ontology`=rep(1,nrow(MUT_SG))
+MUT_MS$`Sequence ontology`=rep(1,nrow(MUT_MS))
+#MUT_CS$`Sequence ontology`=rep(1,nrow(MUT_CS))
+
+
+MUT_SS=dcast(MUT_SS, `gene_change`~`Sample ID`, value.var = "Sequence ontology",fun.aggregate = sum)
+MUT_SG=dcast(MUT_SG, `gene_change`~`Sample ID`, value.var = "Sequence ontology",fun.aggregate = sum)
+MUT_MS=dcast(MUT_MS, `gene_change`~`Sample ID`, value.var = "Sequence ontology",fun.aggregate = sum)
+#MUT_CS=dcast(MUT_CS, `gene_change`~`Sample ID`, value.var = "Sequence ontology",fun.aggregate = sum)
+
+```
+
+# PLOT ONCOPRINT
+```{r}
+library("ComplexHeatmap")
+
+# COMBINE SNV AND CNV
+mat.list <- list(MUT_SS=MUT_SS, MUT_SG=MUT_SG, MUT_MS=MUT_MS)#, MUT_CS = MUT_CS)#, AMP=NULL, DEL=NULL)
+mat.list=lapply(mat.list, function(x){
+  rownames(x)=x[,1]
+  x=x[,-1]
+  x=as.matrix(x)
+})
+mat.list.uni <- unify_mat_list(mat.list)
+
+names(mat.list.uni)=c("Splice Site","Stop Gain","Mis-sense")#, "Complex")
+
+## ONCOPRINT PLOTTING
+
+# PREPARING VISUALS
+col = c("Stop Gain" = "#b71c1c", "Splice Site" = "#03A9F4", "Mis-sense" = "#8BC34A")#, "Complex"="orange")
+alter_fun = list(
+    background = function(x, y, w, h) {
+        grid.rect(x, y, w-unit(0.5, "mm"), h-unit(0.5, "mm"), gp = gpar(fill = "#CCCCCC", col = 'NA')) },
+    `Mis-sense` = function(x, y, w, h) {
+      grid.rect(x, y, w-unit(0.5, "mm"), h-unit(0.5, "mm"), gp = gpar(fill = "#8BC34A", col = NA)) },
+   # `Complex` = function(x, y, w, h) {
+   #    grid.rect(x, y, w-unit(0.5, "mm"), h-unit(1.5, "mm"), gp = gpar(fill = "orange", col = NA)) },
+    `Splice Site` = function(x, y, w, h) {
+      grid.rect(x, y, w, h, gp = gpar(fill = NA,col="#03A9F4", lwd = 2))},
+    `Stop Gain` = function(x, y, w, h) {
+      grid.points(x, y,size = unit(3,"mm"), pch = 16, gp=gpar(col="#b71c1c"))}
+)
+#test_alter_fun(alter_fun)
+```
+
+
+```{r}
+# names_ = as.character(na.omit(unique(WCRC_annot$Tissue)))
+# WCRC_annot$Tissue = factor(WCRC_annot$Tissue, levels = names_, labels = names_)
+
+# GENERATING ANNOTATIONS
+sampleIDS = colnames(mat.list.uni$`Mis-sense`)
+sampleIDS
+
+intersect(sampleIDS, WCRC_annot$ID)
+WCRC_annot_sub = WCRC_annot[sampleIDS,]
+intersect(sampleIDS, WCRC_annot_sub$ID)
+
+table(WCRC_annot_sub$Tissue)
+
+WCRC_annot_sub$Order = as.factor(WCRC_annot_sub$Order)
+WCRC_annot_sub = WCRC_annot_sub[order(WCRC_annot_sub$Order), ]
+WCRC_annot_sub$New_name = factor(WCRC_annot_sub$New_name, levels = unique(WCRC_annot_sub$New_name), labels = unique(WCRC_annot_sub$New_name))
+WCRC_annot_sub$Tissue = factor(WCRC_annot_sub$Tissue, levels = unique(WCRC_annot_sub$Tissue), labels = unique(WCRC_annot_sub$Tissue))
+
+# WCRC_annot_sub[,c("Order", "New_name")]
+
+htanno = HeatmapAnnotation(ER=factor(WCRC_annot_sub[sampleIDS,"ER"]),
+                           #`Diagnosis Order`=WCRC_annot_sub[sampleIDS,"Months.after.initial.diagosis"],
+                           Site = WCRC_annot_sub[sampleIDS,"Tissue"],
+                           #Side=WCRC_annot_sub[sampleIDS,"site_side"],
+                           annotation_name_gp = gpar(fontsize=10, fontface="bold", col="#616161"),
+                           na_col = "white", annotation_height = unit(0.1, "mm"),
+                           col =  list(Site = c("R Breast"="#8aec63","L Breast"="#79bfdb","Metastasis"= "red", 
+                                                 "Fluid"="#47750b", "Cell line"="#ec9e0c"),
+                                        ER = c("+"="#f0f069","-"="#494937"))) #Side = c("LT"="#79bfdb","RT"="#8aec63")
+
+```
+
+
+## 2 - select genes
+```{r, fig.height=4.3, fig.width=5.2}
+
+select_genes = grep(x= rownames(mat.list.uni$`Mis-sense`), pattern = paste0(unique(subset(mamma.final, AF > 0.9)$`HUGO symbol`), collapse = "|"), value = T)
+
+select_genes = grep(x= rownames(mat.list.uni$`Mis-sense`), pattern = "CDH1|CTCF|FOXA1|TP53|BRCA2|ATM", value = T)
+# select_genes = grep(x= rownames(mat.list.uni$`Mis-sense`), pattern = "CDH1|PIK3CA|TTN|FOXA1|PTEN|RUNX1|TBX3|TP53", value = T) # ILC TCGA TOP GENES
+matt=lapply(mat.list.uni, function(x) x[rownames(x) %in% select_genes,])
+
+
+set.seed(123);  tumor.ht = oncoPrint(matt, alter_fun = alter_fun, col = col, remove_empty_columns = F,bottom_annotation = htanno,
+                     row_names_gp = gpar(fontsize=10, fontface="bold"), column_order = order(WCRC_annot_sub[sampleIDS,"Order"]),
+                     column_names_gp = gpar(fontsize = 10, fontface="bold"), 
+                     column_labels = WCRC_annot_sub[sampleIDS, "New_name"],
+                     column_split = WCRC_annot_sub[sampleIDS, "Tissue"],
+                     column_title = NULL, show_column_names = T,remove_empty_rows = F)
+draw(tumor.ht, merge_legend = TRUE, heatmap_legend_side = "right")
+
+
+```
+
+
+<!-- ## Overlap with ICLE WCRC25 -->
+<!-- ```{r} -->
+
+<!-- wcrc_maf_hg38 = read.delim("~/OneDrive - University of Pittsburgh/Osama Shiraz/01_Projects/02 Cell Lines/ICLE/Experiments/4 Analysis/Mutation/OSS_002_2021-11-16 - Filtering, Annotation, Integration/2021-06-02 - 1 - VEP Annotation vcf2maf/output/Mafs/Raw_vcfs_hg38/WCRC25.maf", skip = 1) -->
+<!-- wcrc_maf_hg38$HGVSp_Short[wcrc_maf_hg38$HGVSp_Short == "p.Q727*"] = "p.Q706*" -->
+<!-- wcrc_maf_hg38$Symbol_HGVSp_Short = paste0(wcrc_maf_hg38$Hugo_Symbol, "_", substr(wcrc_maf_hg38$HGVSp_Short, 3, 500)) -->
+
+<!-- intersect(wcrc_maf_hg38$Symbol_HGVSp_Short, select_genes) -->
+
+
+
+<!-- WCRC25_mammaseq$Symbol_HGVSp_Short = paste0(WCRC25_mammaseq$`HUGO symbol`, "_", WCRC25_mammaseq$`Protein sequence change`) -->
+<!-- intersect(WCRC25_mammaseq$Symbol_HGVSp_Short, select_genes) -->
+
+<!-- WCRC25_mammaseq$Mutation_ID = paste0(WCRC25_mammaseq$Chr, ":", WCRC25_mammaseq$Position, " ", WCRC25_mammaseq$`Reference base(s)`, ">", WCRC25_mammaseq$`Alternate base(s)`) -->
+<!-- # intersect(WCRC25_mammaseq$Symbol_HGVSp_Short, wcrc_maf_hg38$Symbol_HGVSp_Short) -->
+
+
+
+<!-- mut_comparison = data.frame(Mutation = WCRC25_mammaseq[match(select_genes, WCRC25_mammaseq$Symbol_HGVSp_Short), "Mutation_ID"],  -->
+<!--                             Type = WCRC25_mammaseq[match(select_genes, WCRC25_mammaseq$Symbol_HGVSp_Short), "Sequence ontology"], -->
+<!--                             Gene = WCRC25_mammaseq[match(select_genes, WCRC25_mammaseq$Symbol_HGVSp_Short), "HUGO symbol"],  -->
+<!--                             ProteinChange = WCRC25_mammaseq[match(select_genes, WCRC25_mammaseq$Symbol_HGVSp_Short), "Protein sequence change"],  -->
+<!--                             `MammaSeq AF` = WCRC25_mammaseq[match(select_genes, WCRC25_mammaseq$Symbol_HGVSp_Short), "AF"],  -->
+<!--                             `MammaSeq AF` = WCRC25_mammaseq[match(select_genes, WCRC25_mammaseq$Symbol_HGVSp_Short), "Total reads"],  -->
+<!--                             `WES AF` = wcrc_maf_hg38[match(select_genes, wcrc_maf_hg38$Symbol_HGVSp_Short), "t_AF"], -->
+<!--                             `WES DP` = wcrc_maf_hg38[match(select_genes, wcrc_maf_hg38$Symbol_HGVSp_Short), "t_depth"]) -->
+<!-- colnames(mut_comparison) -->
+<!-- mut_comparison = mut_comparison[!is.na(mut_comparison$MammaSeq.AF),] -->
+<!-- mut_comparison = mut_comparison[order(mut_comparison$MammaSeq.AF, decreasing = T), ] -->
+<!-- colnames(mut_comparison) = c("Mutation", "Type", "Gene Symbol", "Protein Change", "MammaSeq AF", "MammaSeq Total Reads", "WES AF", "WES Total Reads") -->
+
+<!-- writexl::write_xlsx(mut_comparison, path = "../output/WCRC25_WES_Mammaseq.xlsx", format_headers = T) -->
+
+
+
+
+
+<!-- wcrc_maf = read.delim("~/OneDrive - University of Pittsburgh/Osama Shiraz/01_Projects/02 Cell Lines/ICLE/Experiments/4 Analysis/Mutation/OSS_002_2021-11-16 - Filtering, Annotation, Integration/2021-11-14 - 4 - Integration w CCLE/output/temp/WCRC25-I_vs_NORMAL.vep.maf", skip = 1) -->
+<!-- wcrc_maf$ID = paste0(wcrc_maf$Chrom, wcrc_maf$Start_Position, wcrc_maf$Reference_Allele, wcrc_maf$Tumor_Seq_Allele2) -->
+
+<!-- subset(mamma.final, `HUGO symbol` %in% "ATM" & `Protein sequence change` == "L3045L") -->
+
+<!-- WCRC25_mammaseq[match(intersect(wcrc_maf$ID, WCRC25_mammaseq$ID), WCRC25_mammaseq$ID),] -->
+<!-- wcrc_maf[match(intersect(wcrc_maf$ID, WCRC25_mammaseq$ID), wcrc_maf$ID),] -->
+
+
+<!-- ``` -->
+
+<!-- ```{r} -->
+
+<!-- wcrc_maf_hg38$Protein_position -->
+<!-- subset(wcrc_maf_hg38, Hugo_Symbol %in% c("TP53", "FOXA1", "CDH1", "BRCA2", "CTCF")) -->
+<!-- subset(wcrc_maf_hg38, Hugo_Symbol %in% c("TP53"))[,c("Hugo_Symbol", "HGVSp_Short", "t_AF")] -->
+<!-- subset(wcrc_maf_hg38, Hugo_Symbol %in% c("CDH1"))[,c("Hugo_Symbol", "HGVSp_Short", "t_AF", "Protein_position")] -->
+<!-- subset(wcrc_maf_hg38, Hugo_Symbol %in% c("FOXA1"))[,c("Hugo_Symbol", "HGVSp_Short", "t_AF","AF", "dbSNP_RS", "Chromosome","Start_Position","End_Position")] -->
+
+<!-- subset(WCRC25_mammaseq, `HUGO symbol` %in% c("FOXA1"))[,c("Sample.ID", "HUGO symbol", "Protein sequence change", "AF", "dbSNP", "Chr", "Position")] -->
+<!-- subset(WCRC25_mammaseq, `HUGO symbol` %in% c("TP53"))[,c("Sample.ID", "HUGO symbol", "Protein sequence change", "AF", "dbSNP", "Chr", "Position")] -->
+<!-- subset(WCRC25_mammaseq, `HUGO symbol` %in% c("CDH1"))[,c("Sample.ID", "HUGO symbol", "Protein sequence change", "AF", "dbSNP", "Chr", "Position")] -->
+
+<!-- subset(WCRC25_mammaseq,`Protein sequence change` %in% "Q706*") # chr16 68857481 C>T - nonsense mutation https://www.genomenexus.org/variant/16:g.68857481C%3ET -->
+<!-- subset(wcrc_maf_hg38, HGVSp_Short %in% "p.Q727*") # chr16  68823578 C>T - nonsense mutation -->
+
+<!-- a=subset(mamma.final, `HUGO symbol` %in% c("FOXA1"))[,c("Sample.ID", "HUGO symbol", "Protein sequence change", "AF", "dbSNP", "Chr", "Position")] -->
+<!-- a$AF = a$AF * 100 -->
+
+<!-- wcrc_maf = read.delim("~/OneDrive - University of Pittsburgh/Osama Shiraz/01_Projects/02 Cell Lines/ICLE/Experiments/4 Analysis/Mutation/OSS_002_2021-11-16 - Filtering, Annotation, Integration/2021-11-14 - 4 - Integration w CCLE/output/temp/WCRC25-I_vs_NORMAL.vep.maf", skip = 1) -->
+<!-- wcrc_maf$ID = paste0(wcrc_maf$Chrom, wcrc_maf$Start_Position, wcrc_maf$Reference_Allele, wcrc_maf$Tumor_Seq_Allele2) -->
+
+<!-- ICLE_Maf = read.delim("~/OneDrive - University of Pittsburgh/Osama Shiraz/01_Projects/02 Cell Lines/ICLE/Experiments/4 Analysis/Mutation/OSS_002_2021-11-16 - Filtering, Annotation, Integration/2021-11-14 - 4 - Integration w CCLE/output/ICLE_hg19.maf") -->
+<!-- ICLE_Maf[1:5,1:5] -->
+<!-- sort(colnames(ICLE_Maf)) -->
+<!-- #ICLE_Maf$Chromosome = paste0("chr",ICLE_Maf$Chromosome) -->
+
+<!-- table(ICLE_Maf$Chromosome) -->
+<!-- ICLE_Maf$ID = paste0(ICLE_Maf$Chromosome, ICLE_Maf$Start_Position, ICLE_Maf$Reference_Allele, ICLE_Maf$Tumor_Seq_Allele2) -->
+
+<!-- WCRC25_ICLE = subset(ICLE_Maf, Tumor_Sample_Barcode %in% "WCRC25") -->
+<!-- head(WCRC25_ICLE) -->
+
+<!-- # WCRC25_ICLE = read.delim("Y:/01_Projects/02 Cell Lines/ICLE/Experiments/4 Analysis/Mutation/2021-06-02 - VEP vcf2maf/output/VEP_MAF/WCRC25.maf", skip=1) -->
+<!-- # WCRC25_ICLE = subset(WCRC25_ICLE, nchar(HGVSp_Short) > 1) -->
+<!-- # dim(WCRC25_ICLE) -->
+<!-- # WCRC25_ICLE$ID = paste0(WCRC25_ICLE$Hugo_Symbol, WCRC25_ICLE$HGVSp_Short) -->
+<!-- # subset(WCRC25_ICLE,Hugo_Symbol %in% c("ATM","CDH1","TP53")) -->
+
+<!-- sort(colnames(mamma.final)) -->
+<!-- table(mamma.final$Chromosome) -->
+<!-- dim(Mamma) -->
+<!-- mamma.final = Mamma -->
+<!-- table(mamma.final$`Sample.ID`) -->
+<!-- WCRC25_mammaseq = subset(mamma.final, `Sample.ID` %in% c("wcrc_cell_line_DMEM_p20")) -->
+<!-- WCRC25_mammaseq$ID = paste0(WCRC25_mammaseq$Chromosome, WCRC25_mammaseq$Position, WCRC25_mammaseq$`Reference base(s)`, WCRC25_mammaseq$`Alternate base(s)`) -->
+<!-- #WCRC25_mammaseq$ID = paste0(WCRC25_mammaseq$`HUGO symbol`,'p.', WCRC25_mammaseq$`Protein sequence change`) -->
+<!-- dim(WCRC25_mammaseq) -->
+
+<!-- commonIDs = intersect(WCRC25_mammaseq$ID, WCRC25_ICLE$ID) -->
+<!-- subset(WCRC25_mammaseq, ID %in% commonIDs)[,c("HUGO symbol", "Protein sequence change", "AF")] -->
+
+<!-- commonIDs = intersect(WCRC25_mammaseq$ID, wcrc_maf$ID) -->
+<!-- subset(WCRC25_mammaseq, ID %in% commonIDs)[,c("HUGO symbol", "Protein sequence change", "AF")] -->
+
+
+<!-- WCRC25_mammaseq_unfiltered = subset(Mamma, `Sample.ID` %in% c("wcrc_cell_line_DMEM_p20")) -->
+<!-- WCRC25_mammaseq_unfiltered$ID = paste0(WCRC25_mammaseq_unfiltered$Chromosome, WCRC25_mammaseq_unfiltered$Position, WCRC25_mammaseq_unfiltered$`Reference base(s)`,  -->
+<!--                                        WCRC25_mammaseq_unfiltered$`Alternate base(s)`) -->
+<!-- commonIDs = intersect(WCRC25_mammaseq_unfiltered$ID, wcrc_maf$ID) -->
+<!-- subset(WCRC25_mammaseq_unfiltered, ID %in% commonIDs)[,c("HUGO symbol", "Protein sequence change", "AF", "Total reads")] -->
+
+<!-- subset(wcrc_maf, ID %in% commonIDs)[,c("Hugo_Symbol", "HGVSp_Short", "t_AF", "t_DP")] -->
+<!-- WCRC25_mammaseq_unfiltered$t_alt_count = WCRC25_mammaseq_unfiltered$AF * WCRC25_mammaseq_unfiltered$`Total reads` -->
+
+<!-- ggplot(data.frame(WES_reads = subset(wcrc_maf, ID %in% commonIDs)[,c("t_DP")],  -->
+<!--            MammaSeq_reads = subset(WCRC25_mammaseq_unfiltered, ID %in% commonIDs)[,c("Total reads")]), aes(WES_reads, MammaSeq_reads)) + geom_point() -->
+
+<!-- ggplot(data.frame(Mutations = paste0(subset(wcrc_maf, ID %in% commonIDs)[,c("Hugo_Symbol")], "_", subset(wcrc_maf, ID %in% commonIDs)[,c("HGVSp_Short")]),  -->
+<!--                   WES_reads = subset(wcrc_maf, ID %in% commonIDs)[,c("t_alt_count")],  -->
+<!--            MammaSeq_reads = subset(WCRC25_mammaseq_unfiltered, ID %in% commonIDs)[,c("t_alt_count")]), aes(WES_reads, MammaSeq_reads)) + geom_point() +  -->
+<!--   ggrepel::geom_label_repel(aes(label = Mutations)) -->
+
+<!-- hist(wcrc_maf$t_alt_count) -->
+<!-- hist(WCRC25_mammaseq_unfiltered$t_alt_count) -->
+
+
+<!-- df = list(`MammaSeq`= unique(WCRC25_mammaseq$ID), `WES`=  unique(WCRC25_ICLE$ID)) -->
+<!-- ggvenn::ggvenn(df) -->
+
+<!-- intersect(df$MammaSeq, df$WES) -->
+
+<!-- subset(ICLE_Maf, ID %in% intersect(df$MammaSeq, df$WES))[,c("Hugo_Symbol", "HGVSp_Short")] -->
+
+<!-- ``` -->
+
+
